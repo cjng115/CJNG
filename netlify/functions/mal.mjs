@@ -27,6 +27,21 @@ async function owner(req) { const tok = (req.headers.get('authorization') || '')
   if (!r) return 'down'; const j = r.ok ? await r.json().catch(() => ({})) : {}, v = r.ok && (j.permissions?.push || j.permissions?.admin) ? 'ok' : r.status === 401 ? 'bad' : 'other';
   OWN.set(k, { v, until: Date.now() + (v === 'ok' ? 6e5 : 6e4) }); return v; }
 
+// مهمة المستودع المجدولة (mal-pull.yml) تسحب قائمتك لتُدخل ما أضفته في MyAnimeList قائمةَ الموقع. تُعرّف نفسها بلا سرّ: رمز OIDC يوقّعه GitHub Actions
+// لتلك المهمة في مستودعك وفرعه main، ويُتحقق من توقيعه ومن مستودعه وملف مهمته وجمهوره ووقته. ويُقبل لـ list وحدها
+const OIDC = 'https://token.actions.githubusercontent.com', OIDC_AUD = 'cjng-mal-pull'; let JWKS = null;
+const unb64u = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+async function actionsJob(req) { const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim(), p = tok.split('.'); if (p.length !== 3 || tok.length > 6000) return false;
+  try { const h = JSON.parse(unb64u(p[0])), c = JSON.parse(unb64u(p[1])); if (h.alg !== 'RS256' || c.iss !== OIDC) return false;
+    if (!JWKS || JWKS.until < Date.now() || !JWKS.keys.some(k => k.kid === h.kid)) { const r = await fetch(OIDC + '/.well-known/jwks', { signal: AbortSignal.timeout(8000) }); JWKS = { keys: (await r.json()).keys || [], until: Date.now() + 36e5 }; }
+    const k = JWKS.keys.find(x => x.kid === h.kid && x.kty === 'RSA'); if (!k) return false;
+    const key = await crypto.subtle.importKey('jwk', { kty: 'RSA', n: k.n, e: k.e }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64u(p[2]), new TextEncoder().encode(p[0] + '.' + p[1]))) return false;
+    const now = Date.now() / 1000, repo = REPO().toLowerCase();
+    return (Array.isArray(c.aud) ? c.aud.includes(OIDC_AUD) : c.aud === OIDC_AUD) && c.exp > now && (c.nbf || 0) <= now + 60 && !!repo && String(c.repository).toLowerCase() === repo
+      && c.ref === 'refs/heads/main' && String(c.workflow_ref || '').toLowerCase() === `${repo}/.github/workflows/mal-pull.yml@refs/heads/main` && ['schedule', 'workflow_dispatch'].includes(c.event_name); }
+  catch { return false; } }
+
 // الحالة الموقّعة: تحمل مفتاح PKCE ووقت الطلب، موقّعة بسرّ التطبيق فلا يُزوَّر رجوع
 const b64u = b => Buffer.from(b).toString('base64url');
 const sign = s => createHmac('sha256', SECRET()).update(s).digest('base64url');
@@ -82,10 +97,11 @@ export default async req => {
     await saveTok(j); return go(`${SITE()}/anime/#mal-linked`); }
   if (req.method === 'GET') return json(200, { ok: true, mal: !!(ID() && SECRET()), repo: REPO(), site: SITE(), redirect: self });
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
-  const who = await owner(req);
+  const job = await actionsJob(req), who = job ? 'ok' : await owner(req);
   if (who === 'down') return json(502, { error: 'تعذّر التحقق من رمز GitHub الآن. حاول بعد قليل.' });
   if (who !== 'ok') return json(401, { error: who === 'none' ? 'token' : 'owner' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'طلب غير صالح.' }); }
+  if (job && b.action !== 'list') return json(403, { error: 'job' });
   if (!ID() || !SECRET()) return json(503, { error: 'مفتاحا MyAnimeList غير موجودين في Netlify بعد (MAL_CLIENT_ID وMAL_CLIENT_SECRET).', need: 'keys' });
   try {
     if (b.action === 'status') { const t = await loadTok(); let user = null;
