@@ -428,6 +428,16 @@
     "eps": 12,
     "genres": "Action & Adventure/Animation",
     "seasons": "0:3(2017-01-25) 1:12(2016-10-02)"
+   },
+   {
+    "k": "tv",
+    "id": 19836,
+    "name": "Magical Girl Lyrical Nanoha",
+    "orig": "魔法少女リリカルなのは",
+    "date": "2004-10-02",
+    "eps": 64,
+    "genres": "Animation/Action & Adventure/Drama/Sci-Fi & Fantasy",
+    "seasons": "0:24(?) 1:13(2004-10-02) 2:13(2005-10-02) 3:26(2007-04-02) 4:12(2015-04-03)"
    }
   ]
  },
