@@ -136,9 +136,11 @@ document.body.insertAdjacentHTML('beforeend', `${SPRITE}
   <div class="views" role="group" aria-label="طريقة العرض"><button data-act="view" data-v="list" aria-pressed="true">الأعمال</button><button data-act="view" data-v="worlds" aria-pressed="false">السلاسل</button></div>${eyeBtn(true)}</div>
   <div class="lists" id="lists" role="group" aria-label="قوائمي"></div>
   <div class="tools" id="tools"><select id="sort" aria-label="الترتيب"><option value="mal">ترتيب قائمتي</option><option value="add">آخر ما أضفته</option><option value="score">تقييمي، الأعلى أولاً</option><option value="pub">تقييم MyAnimeList</option><option value="new">الأحدث صدوراً</option><option value="old">الأقدم صدوراً</option><option value="prog">الأقرب إلى الإكمال</option></select>
+    <button class="calb" id="calb" type="button" data-act="cal" aria-expanded="false" aria-controls="addcal"><span>تواريخ الإضافة</span></button>
     <select id="type" aria-label="النوع"><option value="">كل الأنواع</option></select>
     <div class="gchips" id="gchips" role="group" aria-label="التصنيفات" data-drag></div><p class="gnote" id="gnote" aria-live="polite" hidden></p>
     <select id="names" class="names" aria-label="لغة الأسماء"><option value="romaji">الأسماء كما في MyAnimeList</option><option value="english">الأسماء بالإنجليزية</option></select></div></nav>
+<section class="addcal" id="addcal" aria-label="تواريخ الإضافة" hidden></section>
 <p class="count" id="count" aria-live="polite"></p>
 <main><div class="grid" id="grid"><p class="load">تُحمَّل القائمة…</p></div><div class="worlds" id="worlds" hidden></div></main>
 <footer class="foot"><p>معلومات الأنمي وصوره وتقييماته من <a href="https://myanimelist.net/" target="_blank" rel="noopener">${ltr('MyAnimeList')}</a>، والبوسترات العالية الدقة والخلفيات من <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">${ltr('TMDB')}</a>، وبيانات أماكن العرض من <a href="https://www.justwatch.com/" target="_blank" rel="noopener">${ltr('JustWatch')}</a>، ومطابقة الأرقام بين المواقع من ${ltr('Fribb/anime-lists')}. ${ltr('This product uses the TMDB API but is not endorsed or certified by TMDB.')}</p>
@@ -270,17 +272,50 @@ function visible() { const log = hasLog(), list = log ? ui.list : 'all'; let l =
   D.pool = l; if (ui.genres.length) l = l.filter(hasAll);   // pool: ما قبل التصنيفات، منه أعداد شريطها. والمختار منها يجتمع كله في العمل (E76)
   D.found = null; const q = fold(ui.q || '').trim();
   if (q) { const hit = l.filter(a => hay(a).includes(q) || arHit(a, ui.q)); if (hit.length) l = hit; else { const r = find(D.prep ||= prepare(D.list.filter(mine), a => [a.t, a.en, ...(a.an || [])]), ui.q, { limit: 12, min: 50 }); const ids = new Set(r.hits.map(h => h.id)); l = l.filter(a => ids.has(a.id)); D.found = r.meant?.name || null; } }
+  D.calPool = l; if (ui.af) l = l.filter(a => dayKey(a).startsWith(ui.af));   // تاريخ الإضافة المختار من لوحة التواريخ (سنة أو شهر أو يوم)
   const sc = a => me(a.id)?.r || 0, ratio = a => { const m = me(a.id); return a.eps && m?.p ? m.p / a.eps : 0; }, ord = (a, b) => (a.ord ?? 1e9) - (b.ord ?? 1e9) || a.id - b.id;
   const S = { mal: ord, score: (a, b) => sc(b) - sc(a) || ord(a, b), pub: (a, b) => (b.sc || 0) - (a.sc || 0) || ord(a, b), new: (a, b) => (b.from || '0') < (a.from || '0') ? -1 : (b.from || '0') > (a.from || '0') ? 1 : ord(a, b),
     old: (a, b) => (a.from || '9') < (b.from || '9') ? -1 : (a.from || '9') > (b.from || '9') ? 1 : ord(a, b), prog: (a, b) => ratio(b) - ratio(a) || ord(a, b), add: (a, b) => whenAdded(b) - whenAdded(a) || ord(a, b) };
   return l.sort(S[ui.sort] || ord); }
 let cur = [];
+// ---------- تاريخ الإضافة: في «آخر ما أضفته» تُجمع الأعمال تحت يوم إضافتها (عنوان نصي، لا يُلمس)، ولوحة «تواريخ الإضافة» تعرض السنوات
+// والأشهر والأيام التي أضفت فيها بأعدادها، ولمسة على أحدها تعرض ما أضفته فيه وحده. التاريخ بتوقيت جهازك، من at في الكتالوج (whenAdded)
+const AR = 'ar-u-ca-gregory-nu-latn', pad2 = n => String(n).padStart(2, '0');
+const dayKey = a => { const t = whenAdded(a); if (t >= 4e9) return 'now'; if (!t) return ''; const d = new Date(t * 1000); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const WDAYS = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(AR, { weekday: 'short' }).format(new Date(2026, 10, 29 + i)));   // من الأحد
+const fmtDay = k => k === 'now' ? 'أضفتها الآن' : !k ? 'تاريخ إضافة غير معروف' : new Intl.DateTimeFormat(AR, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(k + 'T12:00:00'));
+const afLabel = dateAr;   // «30 نوفمبر 2026» و«نوفمبر 2026» و«2026»
+const grouped = () => ui.sort === 'add' && ui.view === 'list';
+const dayHead = k => `<h3 class="dayh"><time${/^\d/.test(k) ? ` datetime="${k}"` : ''}>${fmtDay(k)}</time><span>${nWorks(D.dayN?.get(k) || 0)}</span></h3>`;
+function cardsHTML(from, to) { to = Math.min(to, cur.length); if (!grouped()) return cur.slice(from, to).map((a, i) => celHTML(a, 'grid', i)).join('');
+  let prev = from ? dayKey(cur[from - 1]) : null, out = '';
+  for (let i = from; i < to; i++) { const k = dayKey(cur[i]); if (k !== prev) { out += dayHead(k); prev = k; } out += celHTML(cur[i], 'grid', i - from); } return out; }
+// اللوحة: السنوات، ثم أشهر السنة المختارة، ثم أيام الشهر المختار في تقويم يبدأ بالأحد. ui.cal: ما تتصفحه فيها، وui.af: ما تعرضه الشبكة
+function calCounts() { const c = new Map(); for (const a of D.calPool || []) { const k = dayKey(a); if (!/^\d/.test(k)) continue; for (const p of [k.slice(0, 4), k.slice(0, 7), k]) c.set(p, (c.get(p) || 0) + 1); } return c; }
+function drawCal() { const el = $('#addcal'); if (!el || el.hidden) return; const c = calCounts(), years = [...c.keys()].filter(k => k.length === 4).sort().reverse();
+  if (!years.length) { el.innerHTML = '<p class="cal-none">لا تواريخ إضافة في هذه القائمة بعد.</p>'; return; }
+  ui.cal ||= {}; if (!years.includes(ui.cal.y)) ui.cal.y = years[0];
+  const y = ui.cal.y, months = MONTHS.map((_, i) => `${y}-${pad2(i + 1)}`); if (!c.get(ui.cal.m) || !ui.cal.m.startsWith(y)) ui.cal.m = [...months].reverse().find(k => c.get(k));
+  const [, mm] = ui.cal.m.split('-').map(Number), first = new Date(+y, mm - 1, 1).getDay(), days = new Date(+y, mm, 0).getDate(), on = k => ui.af === k ? ' aria-pressed="true"' : ' aria-pressed="false"';
+  const total = [...c.entries()].filter(([k]) => k.length === 4).reduce((s, [, n]) => s + n, 0);
+  el.innerHTML = `<div class="cal-h"><h2>تواريخ إضافتك</h2><p>${nWorks(total)} أضفتها في ${count(years.length, ['سنة واحدة', 'سنتين', 'سنوات', 'سنة', 'سنة'])}</p>
+    <button class="cal-all" data-act="af" data-k=""${ui.af ? '' : ' aria-pressed="true"'}>كل التواريخ</button><button class="cal-x" data-act="cal" aria-label="أغلق اللوحة">${ic('x')}</button></div>
+    <div class="cal-y" role="group" aria-label="السنوات">${years.map(k => `<button data-act="af" data-k="${k}"${on(k)}><b>${k}</b><span>${num(c.get(k))}</span></button>`).join('')}</div>
+    <div class="cal-m" role="group" aria-label="أشهر ${y}">${months.map((k, i) => c.get(k) ? `<button data-act="af" data-k="${k}"${on(k)} class="${ui.cal.m === k ? 'cur' : ''}"><b>${MONTHS[i]}</b><span>${nWorks(c.get(k))}</span></button>` : `<span class="off"><b>${MONTHS[i]}</b></span>`).join('')}</div>
+    <div class="cal-d" role="group" aria-label="أيام ${afLabel(ui.cal.m)}"><p class="cal-t">${afLabel(ui.cal.m)}</p>${WDAYS.map(w => `<i>${w}</i>`).join('')}${'<span></span>'.repeat(first)}${Array.from({ length: days }, (_, i) => { const k = `${ui.cal.m}-${pad2(i + 1)}`, n = c.get(k);
+      return n ? `<button data-act="af" data-k="${k}"${on(k)} aria-label="${afLabel(k)}: ${nWorks(n)}"><b>${i + 1}</b><span>${num(n)}</span></button>` : `<span class="off"><b>${i + 1}</b></span>`; }).join('')}</div>`; }
+function calBtn() { const b = $('#calb'); if (!b) return; b.setAttribute('aria-expanded', String(!$('#addcal').hidden)); b.classList.toggle('on', !!ui.af); b.querySelector('span').textContent = ui.af ? `أضفتها في ${afLabel(ui.af)}` : 'تواريخ الإضافة'; }
+// يمرّر إلى العنصر تحت الشريط الثابت (لا خلفه)
+const below = el => window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - $('.bar').offsetHeight - 12), behavior: calm ? 'auto' : 'smooth' });
+function pickAf(k) { ui.af = k || null; if (k) { const [y, m] = k.split('-'); ui.cal = { y, m: m ? `${y}-${m}` : ui.cal?.y === y ? ui.cal.m : '' }; if (ui.sort !== 'add') { ui.sort = 'add'; $('#sort').value = 'add'; keep(); } }
+  renderGrid(); if (k && k.length === 10) below($('#count')); }   // يوم بعينه: إلى أعماله مباشرة، واللوحة تبقى فوقها
 function renderGrid(keepShown) { cur = visible(); if (!keepShown) ui.shown = 60; const g = $('#grid'), log = hasLog();
+  if (grouped()) { D.dayN = new Map(); for (const a of cur) { const k = dayKey(a); D.dayN.set(k, (D.dayN.get(k) || 0) + 1); } }
   document.body.toggleAttribute('data-empty', !D.list.length);   // لا أعمال بعد: الدعوة وحدها، بلا بحث ولا قوائم ولا تصفية
-  $('#count').innerHTML = !D.list.length ? '' : ui.view === 'worlds' ? `${count(D.worlds.length, ['سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة', 'سلسلة'])} فيها أعمال من قائمتك، الأكثر حضوراً فيها أولاً` : `${nWorks(cur.length)}${gsay()}${ui.q ? ` تطابق «${esc(ui.q)}»` : ''}${D.found ? `، هل تقصد ${ltr(D.found)}؟` : ''}${log ? '' : ' · بلا سجل على هذا الجهاز'}`;
-  g.innerHTML = cur.length ? cur.slice(0, ui.shown).map((a, i) => celHTML(a, 'grid', i)).join('') + (cur.length > ui.shown ? '<i class="more" id="more"></i>' : '')
+  $('#count').innerHTML = !D.list.length ? '' : ui.view === 'worlds' ? `${count(D.worlds.length, ['سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة', 'سلسلة'])} فيها أعمال من قائمتك، الأكثر حضوراً فيها أولاً` : `${nWorks(cur.length)}${ui.af ? ` أضفتها في ${afLabel(ui.af)}` : ''}${gsay()}${ui.q ? ` تطابق «${esc(ui.q)}»` : ''}${D.found ? `، هل تقصد ${ltr(D.found)}؟` : ''}${log ? '' : ' · بلا سجل على هذا الجهاز'}`;
+  g.innerHTML = cur.length ? cardsHTML(0, ui.shown) + (cur.length > ui.shown ? '<i class="more" id="more"></i>' : '')
     : !D.list.length ? '' : `<p class="none">${ui.q ? 'لا عمل في هذه القائمة يطابق ما كتبت.' : ui.genres.length > 1 ? 'لا عمل في هذه القائمة يجمع هذه التصنيفات كلها.' : log ? 'هذه القائمة فارغة.' : 'تُحمَّل القائمة…'}</p>`;
-  const more = $('#more'); if (more) moreIO.observe(more); renderGenres(); }
+  const more = $('#more'); if (more) moreIO.observe(more); renderGenres(); drawCal(); calBtn(); }
 // ---------- شريط التصنيفات: تصنيفات القائمة الظاهرة بأعدادها، الأكثر أولاً، ولكل تصنيف لون ثابت يُعرف به. لمسة تفرز بها الشبكة ولمسة ثانية ترفع الفرز،
 // ويُسحب بالماوس كبقية الشرائط (site/rail.js). الأعداد من القائمة والنوع المختارين قبل التصنيف (D.pool)
 // على الجوال يخرج الشريط من الشريط الثابت إلى ما تحته مباشرة، فلا يطول الثابت بسطر خامس يأكل الشاشة
@@ -298,9 +333,9 @@ function renderGenres(jump) { const box = $('#gchips'); if (!box) return; const 
   box.innerHTML = gfindHTML('list') + chip(-1, 'كل التصنيفات') + sel.map(g => chip(g, genreOf(D.genres[g]))).join('') + gs.map(([g, c]) => chip(g, genreOf(D.genres[g]), c)).join(''); applyGq('list');
   if (jump) box.scrollTo({ left: 0, behavior: calm ? 'auto' : 'smooth' }); else box.scrollLeft = x; }
 const moreIO = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; moreIO.disconnect(); const from = ui.shown; ui.shown += 60; const more = $('#more'); if (!more) return;
-  more.insertAdjacentHTML('beforebegin', cur.slice(from, ui.shown).map((a, i) => celHTML(a, 'grid', i)).join('')); if (cur.length > ui.shown) moreIO.observe(more); else more.remove(); }, { rootMargin: '900px' });
+  more.insertAdjacentHTML('beforebegin', cardsHTML(from, ui.shown)); if (cur.length > ui.shown) moreIO.observe(more); else more.remove(); }, { rootMargin: '900px' });
 function setView(v) { ui.view = v; $$('.views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-  $('#grid').hidden = v !== 'list'; $('#worlds').hidden = v !== 'worlds'; $('#lists').hidden = $('#tools').hidden = $('#gchips').hidden = v !== 'list'; if (v === 'worlds') $('#worlds').innerHTML = worldsHTML(); renderGrid(); }
+  $('#grid').hidden = v !== 'list'; $('#worlds').hidden = v !== 'worlds'; $('#lists').hidden = $('#tools').hidden = $('#gchips').hidden = v !== 'list'; if (v !== 'list') $('#addcal').hidden = true; if (v === 'worlds') $('#worlds').innerHTML = worldsHTML(); renderGrid(); }
 function renderAll(keepShown) { renderSky(); renderLists(); if (ui.view === 'worlds') $('#worlds').innerHTML = worldsHTML(); renderGrid(keepShown); if ($('#addd')?.open) drawAddRes(); }
 
 // ---------- تعديل السجل. كل تعديل يُحفظ ويُزامَن فوراً، ومعه «تراجع»
@@ -926,6 +961,8 @@ document.addEventListener('click', async e => { const t = e.target.closest('[dat
     case 'ep-page': X.from = +d.from; X.open = 0; drawXs(D.by.get(open)); $('#xs')?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); break;
     case 'list': ui.list = d.l; keep(); if (ui.view !== 'list') setView('list'); renderLists(); renderGrid(); if (t.closest('.rail')) $('.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); break;
     case 'view': setView(d.v); break;
+    case 'cal': { const p = $('#addcal'); p.hidden = !p.hidden; drawCal(); calBtn(); if (!p.hidden) below(p); break; }
+    case 'af': pickAf(d.k); break;
     case 'genre': gpick('list', +d.g); break;
     case 'gfind': { const k = d.k; GQ[k] = ''; gdraw(k); grail(k)?.querySelector('input[data-gq]')?.focus(); break; }
     case 'gclose': gshut(d.k); grail(d.k)?.querySelector('.gfind')?.focus(); break;

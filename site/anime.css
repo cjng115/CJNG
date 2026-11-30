@@ -534,3 +534,45 @@ body[data-empty] :is(.bar,#gchips,#count){display:none}
 @keyframes gd-twinkle{from{opacity:.35}to{opacity:.7}}
 @media (max-width:520px){.gdeck{padding:10px}.gdeck .gd-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:min(320px,48vh)}.gdeck .gd-l button{min-height:46px;padding:7px 9px;gap:7px}.gdeck .gd-l bdi{white-space:normal;overflow-wrap:normal;font-size:.82rem;line-height:1.25}.gdeck .gd-l small{display:none}.gdeck .gd-l button{grid-template-columns:auto 1fr;padding-inline-end:30px}.gdeck .gd-l b{position:absolute;top:6px;inset-inline-end:8px;font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){.gdeck,.gdeck::before,.gdeck .gd-l.in button{animation:none}.gdeck .gd-l button{transition:none}}
+/* ---------- تاريخ الإضافة: عناوين الأيام في «آخر ما أضفته» (نص لا يُلمس)، وزر «تواريخ الإضافة» ولوحته: السنوات ثم الأشهر ثم أيام الشهر */
+.dayh{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:18px 0 -4px;padding:0 2px 10px;border-bottom:1px solid var(--line);pointer-events:none;user-select:text}
+.dayh:first-child{margin-top:2px}
+.dayh time{font-family:var(--display);font-size:clamp(1.02rem,2.2vw,1.22rem);font-weight:700;color:var(--ink);letter-spacing:.01em}
+.dayh span{font-size:.82rem;color:var(--mute)}
+.calb{min-height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:.86rem;cursor:pointer;max-width:100%}
+.calb::before{content:"";width:15px;height:15px;flex:none;border:1.6px solid currentColor;border-top-width:4px;border-radius:3px;opacity:.85}
+.calb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calb[aria-expanded="true"],.calb.on{border-color:color-mix(in srgb,var(--rose) 70%,var(--line));background:color-mix(in srgb,var(--rose) 16%,var(--bg2))}
+.calb:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.addcal{margin:12px var(--pad) 0;padding:16px clamp(14px,2.4vw,22px) 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--rose) 8%),var(--card));box-shadow:0 18px 40px -26px #000;display:grid;gap:14px}
+.addcal[hidden]{display:none}
+.cal-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.cal-h h2{font-family:var(--display);font-size:1.12rem;margin:0}
+.cal-h p{margin:0;color:var(--mute);font-size:.84rem;flex:1 1 auto}
+.cal-all,.cal-x{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:inherit;font-size:.82rem;cursor:pointer}
+.cal-x{width:36px;padding:0;display:grid;place-items:center}.cal-x svg{width:14px;height:14px}
+.cal-all[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--rose) 60%,var(--line))}
+.addcal button{transition:background .2s,border-color .2s,transform .2s}
+.cal-y{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.cal-y button{flex:none;display:grid;justify-items:center;gap:1px;min-width:78px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer}
+.cal-y b{font-size:1.06rem;font-variant-numeric:tabular-nums}.cal-y span{font-size:.74rem;color:var(--mute)}
+.cal-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cal-m>*{display:grid;gap:2px;padding:9px 8px;border-radius:12px;border:1px solid var(--line);text-align:start;font:inherit}
+.cal-m button{background:var(--bg2);color:var(--ink);cursor:pointer}
+.cal-m button.cur{border-color:color-mix(in srgb,var(--rose) 55%,var(--line))}
+.cal-m b{font-size:.92rem;font-weight:600}.cal-m button span{font-size:.74rem;color:var(--mute)}
+.cal-m .off{opacity:.35;border-style:dashed}
+.cal-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px}
+.cal-t{grid-column:1/-1;margin:0 0 2px;font-family:var(--display);font-weight:700;font-size:1rem}
+.cal-d i{font-style:normal;text-align:center;font-size:.72rem;color:var(--mute);padding-bottom:2px}
+.cal-d>button,.cal-d>.off{aspect-ratio:1;display:grid;place-content:center;justify-items:center;gap:0;border-radius:10px;font:inherit}
+.cal-d>button{border:1px solid color-mix(in srgb,var(--rose) 45%,var(--line));background:color-mix(in srgb,var(--rose) 14%,var(--bg2));color:var(--ink);cursor:pointer}
+.cal-d>button b{font-size:.95rem;font-variant-numeric:tabular-nums}.cal-d>button span{font-size:.68rem;color:color-mix(in srgb,var(--ink) 70%,var(--rose))}
+.cal-d>.off{color:color-mix(in srgb,var(--mute) 70%,transparent);font-size:.86rem}
+.addcal button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#2a0710}
+.addcal button[aria-pressed="true"] span{color:#2a0710}
+@media (hover:hover){.addcal button:hover{border-color:color-mix(in srgb,var(--rose) 70%,var(--line));transform:translateY(-1px)}}
+.addcal button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.cal-none{margin:0;color:var(--mute)}
+@media (max-width:700px){.cal-m{grid-template-columns:repeat(3,minmax(0,1fr))}.cal-d{gap:4px;max-width:none}.cal-d>button span{font-size:.62rem}.dayh{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.addcal button{transition:none}}
