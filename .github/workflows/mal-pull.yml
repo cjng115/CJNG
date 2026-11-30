@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write   # رمز OIDC يعرّف هذه المهمة لخادم «حساباتي» بلا سرّ
 concurrency:
   group: mal-pull
   cancel-in-progress: false
@@ -23,6 +24,7 @@ jobs:
         env:
           MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
           MAL_USER: cjng115
+          MAL_SERVER: https://cjng-accounts.netlify.app
         run: node scripts/mal-pull.mjs
       - if: steps.pull.outputs.added
         env:
