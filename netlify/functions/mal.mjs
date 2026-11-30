@@ -50,7 +50,7 @@ function readState(s) { const [body, sig] = String(s || '').split('.'); if (!bod
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null; try { const o = JSON.parse(Buffer.from(body, 'base64url').toString()); return Date.now() - o.t < 20 * 60e3 ? o : null; } catch { return null; } }
 
 // الرموز في Netlify Blobs
-const store = () => getStore({ name: 'mal', consistency: 'strong' });
+export const store = () => getStore({ name: 'mal', consistency: 'strong' });
 const loadTok = () => store().get('token', { type: 'json' }).catch(() => null);
 const saveTok = (j, old) => { const t = { access: j.access_token, refresh: j.refresh_token || old?.refresh, exp: Date.now() + (+j.expires_in || 2678400) * 1000 }; return store().setJSON('token', t).then(() => t); };
 async function tokenCall(params) { const r = await fetch(AUTH + '/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -64,7 +64,7 @@ async function mal(path, init = {}) { const tok = await access(); const r = awai
   return r; }
 
 // قائمتك كلها من MyAnimeList (حتى 1000 في الصفحة)، مختصرة لما تحتاجه الصفحة
-async function list() { const out = []; let next = `/users/@me/animelist?${new URLSearchParams({ fields: 'list_status,num_episodes,media_type,start_season,nsfw', limit: '1000', nsfw: 'true' })}`;
+export async function list() { const out = []; let next = `/users/@me/animelist?${new URLSearchParams({ fields: 'list_status,num_episodes,media_type,start_season,nsfw', limit: '1000', nsfw: 'true' })}`;
   for (let i = 0; next && i < 20; i++) { const r = await mal(next.replace(API, '')); if (!r.ok) throw fail('تعذّر سحب قائمتك من MyAnimeList الآن.', 502); const j = await r.json();
     for (const { node: n, list_status: s } of j.data || []) out.push({ id: n.id, t: n.title, ty: n.media_type, n: n.num_episodes || 0, y: n.start_season?.year || null, ad: n.nsfw === 'black' ? 1 : 0,
       s: s.status, p: s.num_episodes_watched || 0, r: s.score || 0, b: s.start_date || null, e: s.finish_date || null, u: s.updated_at || null });
@@ -110,7 +110,8 @@ export default async req => {
     if (b.action === 'login') { const { v, state } = makeState();
       return json(200, { url: `${AUTH}/authorize?${new URLSearchParams({ response_type: 'code', client_id: ID(), redirect_uri: self, state, code_challenge: v, code_challenge_method: 'plain' })}` }); }
     if (b.action === 'unlink') { await store().delete('token'); return json(200, { linked: false }); }
-    if (b.action === 'list') return json(200, { items: await list() });
+    if (b.action === 'list') { const items = await list(), ra = (await store().get('seen', { type: 'json' }).catch(() => null))?.ra || {};   // ra: آخر مرة عاد فيها العمل إلى قائمتك (mal-watch.mjs)
+      for (const x of items) if (Number.isInteger(ra[x.id])) x.ra = ra[x.id]; return json(200, { items }); }
     if (b.action === 'push') return json(200, await push(Array.isArray(b.items) ? b.items : [], t0 + 8000));
     return json(400, { error: 'طلب غير معروف.' });
   } catch (e) {
