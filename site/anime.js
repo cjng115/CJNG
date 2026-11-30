@@ -870,7 +870,10 @@ async function malState() { if (!ghToken()) { MSY.state = 'gh'; return drawImp()
   const m = malMeta(); if (r.linked && !m.on) { m.on = true; malKeep(m); } if (!r.linked && m.on) { m.on = false; malKeep(m); } }
   catch (e) { MSY.state = e.malNeed === 'keys' ? 'keys' : e.setup ? 'setup' : 'err'; if (MSY.state === 'err') MSY.msg = esc(e.message); } drawImp(); }
 function malStart() { const tick = () => { if (document.visibilityState === 'visible' && malMeta().on && Date.now() - (malMeta().last || 0) > 5 * 60e3) malSync('auto'); };
-  setTimeout(tick, 1500); setInterval(tick, 10 * 60e3); document.addEventListener('visibilitychange', tick); }
+  // جهاز فيه رمز GitHub ولم تُفعَّل فيه المزامنة بعد: يُسأل الخادم مرة كل ست ساعات، فإن كان حسابك مربوطاً بدأت المزامنة فيه وحدها
+  const ask = async () => { const m = malMeta(); if (m.on || !ghToken() || Date.now() - (m.ask || 0) < 6 * 36e5) return; m.ask = Date.now(); malKeep(m);
+    try { const r = await malApi({ action: 'status' }); if (r.linked) { const k = malMeta(); k.on = true; malKeep(k); MSY.user = r.user || ''; MSY.state = 'on'; tick(); } } catch {} };
+  setTimeout(() => ask().then(tick), 1500); setInterval(tick, 10 * 60e3); document.addEventListener('visibilitychange', tick); }
 function malHTML() { const on = malMeta().on, st = MSY.state, last = malMeta().last;
   const body = st === 'keys' ? `<p class="lbl">ينقص خادم «حساباتي» مفتاحا تطبيقك في ${ltr('MyAnimeList')}: ${ltr('MAL_CLIENT_ID')} و${ltr('MAL_CLIENT_SECRET')} في متغيرات مشروعك على ${ltr('Netlify')}.</p>`
     : st === 'setup' ? `<p class="lbl">خادم «حساباتي» لم يُجهَّز بعد.</p>`
