@@ -1,0 +1,38 @@
+name: mal-pull
+# ما تضيفه في MyAnimeList يدخل قائمة الموقع وحده: كل ربع ساعة يقرأ قائمتك العامة هناك، فإن وجد عملاً ليس في data/anime/list.json
+# كتبه فيها (scripts/mal-pull.mjs) ثم شغّل البناء، فيظهر في «أنمياتي» بمعلوماته وصوره بعد دقائق، كأنك أضفته من الموقع.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: mal-pull
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pull
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          MAL_USER: cjng115
+        run: node scripts/mal-pull.mjs
+      - if: steps.pull.outputs.added
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.pull.outputs.msg }}
+        run: |
+          git config user.name "portals-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/anime/list.json
+          git commit -m "$MSG"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run build.yml --ref main   # إيداع رمز الـ workflow لا يشغّل البناء وحده
