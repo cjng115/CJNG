@@ -5,13 +5,13 @@ const K = 'portal.wait', LATE = 25 * 60e3;
 const read = () => { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch { return {}; } };
 const write = w => { try { localStorage.setItem(K, JSON.stringify(w)); } catch {} };
 const CSS = `#gbuild{position:fixed;z-index:60;inset-inline:0;bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100vw - 24px));margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
-  border:1px solid color-mix(in srgb,var(--acc,var(--cel,#7fd4ff)) 45%,#000);background:rgba(14,15,30,.94);color:#f1eef8;font-size:.92rem;line-height:1.6;box-shadow:0 12px 34px -12px rgba(0,0,0,.7)}
+  border:1px solid color-mix(in srgb,var(--acc,var(--cel,#ffc9a3)) 45%,#000);background:rgba(36,8,13,.94);color:#f1eef8;font-size:.92rem;line-height:1.6;box-shadow:0 12px 34px -12px rgba(0,0,0,.7)}
 #gbuild[hidden]{display:none}
-#gbuild .gb-dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc,var(--cel,#7fd4ff));border-top-color:transparent;animation:gb-spin 1s linear infinite}
+#gbuild .gb-dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc,var(--cel,#ffc9a3));border-top-color:transparent;animation:gb-spin 1s linear infinite}
 #gbuild[data-st=ready] .gb-dot{animation:none;border-color:#86d6b6;background:#86d6b6}#gbuild[data-st=late] .gb-dot{animation:none;border-color:#ffb36b}
-#gbuild p{flex:1;margin:0}#gbuild a{color:var(--acc,var(--cel,#7fd4ff))}
-#gbuild button{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--acc,var(--cel,#7fd4ff));background:var(--acc,var(--cel,#7fd4ff));color:#0d0f1f;font:inherit;font-weight:700;cursor:pointer}
-#gbuild button.gb-x{background:transparent;color:#f1eef8;border-color:#4a4866;width:44px;padding:0}
+#gbuild p{flex:1;margin:0}#gbuild a{color:var(--acc,var(--cel,#ffc9a3))}
+#gbuild button{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--acc,var(--cel,#ffc9a3));background:var(--acc,var(--cel,#ffc9a3));color:#24080d;font:inherit;font-weight:700;cursor:pointer}
+#gbuild button.gb-x{background:transparent;color:#f1eef8;border-color:#822c3a;width:44px;padding:0}
 @keyframes gb-spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){#gbuild .gb-dot{animation:none}}`;
 let bar = null, timer = 0, url = '', field = 'generatedAt', portal = '';

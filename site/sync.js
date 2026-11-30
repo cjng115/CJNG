@@ -134,8 +134,8 @@ async function stop() { ls.del(CFG); ls.set(OFF, '1'); try { if (auth) await sdk
 
 // ---------- الواجهة: زر الحالة في كل صفحة (data-sync-open مع data-sync-label)، ونافذة الإعداد
 export function syncLabel() { return state === 'on' ? (online ? 'المزامنة تعمل' : 'المزامنة: بلا اتصال الآن') : state === 'wait' ? 'المزامنة: جارٍ الاتصال…' : state === 'err' ? 'المزامنة متعثّرة' : state === 'signin' ? 'المزامنة: ادخل بحساب قوقل' : 'المزامنة بين الأجهزة'; }
-const CSS = `#gsync{--sa:var(--c1,var(--acc,#ffc23d));box-sizing:border-box;width:min(560px,calc(100vw - 20px));max-height:min(92dvh,780px);margin:auto;padding:0;border:1px solid color-mix(in srgb,var(--sa) 45%,#000);border-radius:16px;background:#14110d;color:#f6efe2;overflow:hidden;font-size:1rem;line-height:1.75;text-align:start}
-#gsync::backdrop{background:rgba(4,3,2,.74)}
+const CSS = `#gsync{--sa:var(--c1,var(--acc,#ffc23d));box-sizing:border-box;width:min(560px,calc(100vw - 20px));max-height:min(92dvh,780px);margin:auto;padding:0;border:1px solid color-mix(in srgb,var(--sa) 45%,#000);border-radius:16px;background:#1b060a;color:#f6efe2;overflow:hidden;font-size:1rem;line-height:1.75;text-align:start}
+#gsync::backdrop{background:rgba(5,1,2,.74)}
 #gsync *{box-sizing:border-box}
 #gsync .gs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:22px clamp(14px,4vw,26px) 22px;max-height:inherit;overflow-y:auto}
 #gsync h2{margin:0;padding-inline-end:48px;font-size:1.45rem;line-height:1.35;font-weight:700;color:#fff}
@@ -145,21 +145,21 @@ const CSS = `#gsync{--sa:var(--c1,var(--acc,#ffc23d));box-sizing:border-box;widt
 #gsync[data-state=off] .gs-state{color:#a89f8e}
 #gsync[data-state=err] .gs-state{color:#ff8f7a}
 #gsync[data-state=signin] .gs-state{color:#ffd27a}
-#gsync .gs-g{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#fff}
+#gsync .gs-g{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#320c12;border-color:#fff}
 #gsync .gs-g svg{width:20px;height:20px;flex:none}
 #gsync .gs-who{direction:ltr;unicode-bidi:isolate;color:#fff;font-weight:600}
 #gsync[data-state=on] .gs-state{color:#86d6b6}
 #gsync .gs-dim{color:#b8ae9b;font-size:.9rem}
 #gsync label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:.92rem;color:#d9cfbd}
-#gsync textarea,#gsync input{width:100%;min-width:0;margin:0;padding:10px 12px;border-radius:10px;border:1px solid #4a3f2c;background:#1e1912;color:#fff;font:inherit;font-size:.86rem;line-height:1.6;direction:ltr;text-align:left}
+#gsync textarea,#gsync input{width:100%;min-width:0;margin:0;padding:10px 12px;border-radius:10px;border:1px solid #581e27;background:#27090e;color:#fff;font:inherit;font-size:.86rem;line-height:1.6;direction:ltr;text-align:left}
 #gsync textarea{min-height:112px;resize:vertical}
 #gsync input{height:46px}
 #gsync :is(textarea,input):focus-visible,#gsync button:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
-#gsync button{font:inherit;cursor:pointer;min-height:46px;padding:8px 18px;border-radius:10px;font-weight:700;border:1px solid var(--sa);background:var(--sa);color:#17110a}
-#gsync button.gs-quiet{background:transparent;color:#f6efe2;border-color:#5a4d36}
-#gsync button.gs-x{position:absolute;top:10px;inset-inline-end:10px;min-height:0;width:44px;height:44px;padding:0;border-radius:50%;background:#221c14;color:#f6efe2;border-color:#4a3f2c;font-size:1.1rem;line-height:1}
-#gsync .gs-err{padding:10px 12px;border-radius:10px;border:1px solid #7a3a30;background:#2a1512;color:#ffd0c6;font-size:.92rem}
-#gsync .gs-err code{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:#160b09;color:#fff;font-size:.8rem;direction:ltr;text-align:left;overflow-wrap:anywhere;user-select:all}
+#gsync button{font:inherit;cursor:pointer;min-height:46px;padding:8px 18px;border-radius:10px;font-weight:700;border:1px solid var(--sa);background:var(--sa);color:#1b060a}
+#gsync button.gs-quiet{background:transparent;color:#f6efe2;border-color:#6c2430}
+#gsync button.gs-x{position:absolute;top:10px;inset-inline-end:10px;min-height:0;width:44px;height:44px;padding:0;border-radius:50%;background:#2c0a10;color:#f6efe2;border-color:#581e27;font-size:1.1rem;line-height:1}
+#gsync .gs-err{padding:10px 12px;border-radius:10px;border:1px solid #802b39;background:#310b12;color:#ffd0c6;font-size:.92rem}
+#gsync .gs-err code{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:#190609;color:#fff;font-size:.8rem;direction:ltr;text-align:left;overflow-wrap:anywhere;user-select:all}
 #gsync [hidden]{display:none}`;
 let dlg = null;
 function build() {

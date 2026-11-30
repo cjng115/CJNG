@@ -62,7 +62,7 @@ export function drawEye() { for (const b of document.querySelectorAll('.r18')) {
 // الشريط التصق أعلى الصفحة (on) أو عاد الرأس: نسخة الشريط تُضغط وتُبلغ لقارئ الشاشة ما دامت ظاهرة وحدها
 export function dockEye(on) { const w = document.querySelector('.bar .r18w.dock'); if (!w) return; w.setAttribute('aria-hidden', String(!on)); for (const b of w.querySelectorAll('button')) b.tabIndex = on ? 0 : -1; }
 
-const CSS = `:root{--eye-iris:#7fd4ff;--eye-deep:#12142e;--eye-bg:rgba(255,255,255,.06);--eye-r:12px}
+const CSS = `:root{--eye-iris:#ffc9a3;--eye-deep:#340c13;--eye-bg:rgba(255,255,255,.06);--eye-r:12px}
 html[data-guide=anime]{--eye-iris:var(--cel);--eye-deep:var(--bg);--eye-bg:color-mix(in srgb,var(--card) 70%,transparent)}
 html[data-guide=films]{--eye-iris:var(--acc);--eye-deep:var(--bg);--eye-bg:var(--card2);--eye-r:10px}
 html[data-guide=games]{--eye-iris:var(--cy);--eye-deep:var(--bg);--eye-bg:var(--card2);--eye-r:10px}

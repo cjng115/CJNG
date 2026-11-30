@@ -6,7 +6,7 @@ const SEL = '.rail, .strip, .reel, .shots, .gchips, .gw-legend, .mood-c';
 // شكل السهمين في كل البوابات (تُحقن مرة واحدة بدل تكرارها في ملف كل بوابة): زجاج داكن بحافة فاتحة، يلمع بلون البوابة حين يقف عليه المؤشر.
 // خصوصيتها مضاعفة (.rl-a.rl-a) لأن السهم زر داخل شرائط أزرارها منسّقة (تصنيفات، خطوط العالم): لا يأخذ حشوها ولا نقطتها
 const CSS = `.rl-a.rl-a{--s:var(--rl-s,44px);position:sticky;z-index:6;flex:none;align-self:flex-start;margin-top:var(--rl-y,0px);width:var(--s);height:var(--s);min-width:0;min-height:0;padding:0;gap:0;display:grid;place-items:center;border-radius:50%;cursor:pointer;
-  color:#fff;background:rgba(10,12,30,.62);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px -6px #000;
+  color:#fff;background:rgba(32,8,12,.62);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px -6px #000;
   transition:opacity .25s ease,transform .2s ease,background-color .2s ease}
 .rl-a.rl-a::before,.rl-a.rl-a::after{content:none}
 .rl-a svg{width:calc(var(--s) * .5);height:calc(var(--s) * .5);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -14,8 +14,8 @@ const CSS = `.rl-a.rl-a{--s:var(--rl-s,44px);position:sticky;z-index:6;flex:none
 [dir=rtl] .rl-a[data-d="1"],[dir=ltr] .rl-a[data-d="-1"]{margin-inline-end:calc(-1 * var(--s) - var(--rl-gap,0px))}
 [dir=rtl] .rl-a[data-d="-1"],[dir=ltr] .rl-a[data-d="1"]{margin-inline-start:calc(-1 * var(--s) - var(--rl-gap,0px))}
 .rl-a.rl-a.off{opacity:0;pointer-events:none}
-.rl-a.rl-a:hover{background:color-mix(in srgb,var(--cel,var(--acc,#7fd4ff)) 34%,rgba(10,12,30,.8));transform:scale(1.06);border-color:rgba(255,255,255,.4);color:#fff}
-.rl-a:focus-visible{outline:2px solid var(--cel,var(--acc,#7fd4ff));outline-offset:2px}
+.rl-a.rl-a:hover{background:color-mix(in srgb,var(--cel,var(--acc,#ffc9a3)) 34%,rgba(32,8,12,.8));transform:scale(1.06);border-color:rgba(255,255,255,.4);color:#fff}
+.rl-a:focus-visible{outline:2px solid var(--cel,var(--acc,#ffc9a3));outline-offset:2px}
 .rl-drag{cursor:grabbing;-webkit-user-select:none;user-select:none}.rl-drag *{pointer-events:none}
 .mood-c{--rl-s:40px}
 @media not ((hover:hover) and (pointer:fine)){.rl-a{display:none}}`;

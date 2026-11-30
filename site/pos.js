@@ -5,8 +5,8 @@
 const CSS = `.pos-map{display:block;width:100%;overflow:visible}
 .pos-map .trk{stroke:color-mix(in srgb,var(--lc) 38%,transparent);stroke-width:2;stroke-linecap:round}
 .pos-map .trk.br,.pos-map.solo .trk{stroke-dasharray:3 5}
-.pos-map .d{fill:var(--pos-bg,#14141c);stroke:color-mix(in srgb,var(--lc) 75%,transparent);stroke-width:1.6}
-.pos-map .d.done{fill:color-mix(in srgb,var(--lc) 70%,var(--pos-bg,#14141c))}
+.pos-map .d{fill:var(--pos-bg,#27090e);stroke:color-mix(in srgb,var(--lc) 75%,transparent);stroke-width:1.6}
+.pos-map .d.done{fill:color-mix(in srgb,var(--lc) 70%,var(--pos-bg,#27090e))}
 .pos-map .gap{fill:color-mix(in srgb,var(--lc) 60%,transparent)}
 .pos-map .here{fill:var(--lc);stroke:var(--pos-ink,#fff);stroke-width:2}
 .pos-map .ring{fill:none;stroke:var(--lc);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:pos-ping 1.8s cubic-bezier(.2,.7,.3,1) .25s 2}

@@ -14,7 +14,7 @@ export function portalBack(guide) {
     const d = a.querySelector('.pdoor') || a, r = d.getBoundingClientRect(), bg = getComputedStyle(d).backgroundColor;
     const c = Object.assign(document.createElement('div'), { className: 'pexit' });
     document.body.append(c);
-    c.animate({ transform: [`translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`, 'none'], backgroundColor: [bg, '#06070a'] },
+    c.animate({ transform: [`translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`, 'none'], backgroundColor: [bg, '#0d0305'] },
       { duration: 460, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
     setTimeout(() => { location.href = a.href; }, 500);
   });

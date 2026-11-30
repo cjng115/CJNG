@@ -56,8 +56,8 @@ export async function ghUpdate(path, change, message) {
   throw new Error('تغيّر الملف في المستودع أثناء الكتابة مرات متتالية. حاول بعد قليل.'); }
 
 // ---------- النافذة: data-keys-open في أي صفحة يفتحها، وopenKeys(need, msg) من الكود حين ينقص مفتاح
-const CSS = `#gkeys{--sa:var(--c1,var(--acc,var(--cel,#7fd4ff)));box-sizing:border-box;width:min(580px,calc(100vw - 20px));max-height:min(92dvh,820px);margin:auto;padding:0;border:1px solid color-mix(in srgb,var(--sa) 45%,#000);border-radius:16px;background:#12131f;color:#f1eef8;overflow:hidden;font-size:1rem;line-height:1.75;text-align:start}
-#gkeys::backdrop{background:rgba(3,3,8,.74)}
+const CSS = `#gkeys{--sa:var(--c1,var(--acc,var(--cel,#ffc9a3)));box-sizing:border-box;width:min(580px,calc(100vw - 20px));max-height:min(92dvh,820px);margin:auto;padding:0;border:1px solid color-mix(in srgb,var(--sa) 45%,#000);border-radius:16px;background:#28090e;color:#f1eef8;overflow:hidden;font-size:1rem;line-height:1.75;text-align:start}
+#gkeys::backdrop{background:rgba(9,2,3,.74)}
 #gkeys *{box-sizing:border-box}
 #gkeys .gk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:22px clamp(14px,4vw,26px);max-height:inherit;overflow-y:auto}
 #gkeys h2{margin:0;padding-inline-end:48px;font-size:1.45rem;line-height:1.35;font-weight:700;color:#fff}
@@ -66,17 +66,17 @@ const CSS = `#gkeys{--sa:var(--c1,var(--acc,var(--cel,#7fd4ff)));box-sizing:bord
 #gkeys bdi{white-space:nowrap}
 #gkeys a{color:var(--sa)}
 #gkeys .gk-dim{color:#aaa6bf;font-size:.9rem}
-#gkeys .gk-msg{padding:10px 12px;border-radius:10px;border:1px solid #6a4a20;background:#241a0c;color:#ffe2b0;font-size:.95rem}
+#gkeys .gk-msg{padding:10px 12px;border-radius:10px;border:1px solid #6a202c;background:#27090e;color:#ffe2b0;font-size:.95rem}
 #gkeys .gk-msg:empty{display:none}
 #gkeys .gk-st{font-size:.9rem;font-weight:700}#gkeys .gk-st[data-ok="1"]{color:#86d6b6}#gkeys .gk-st[data-ok="0"]{color:#ff9d8a}#gkeys .gk-st:empty{display:none}
 #gkeys label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:.92rem;color:#d6d2e6}
-#gkeys input{width:100%;min-width:0;height:46px;margin:0;padding:10px 12px;border-radius:10px;border:1px solid #3d3b55;background:#1b1b2b;color:#fff;font:inherit;font-size:.9rem;direction:ltr;text-align:left}
+#gkeys input{width:100%;min-width:0;height:46px;margin:0;padding:10px 12px;border-radius:10px;border:1px solid #6c2430;background:#390d15;color:#fff;font:inherit;font-size:.9rem;direction:ltr;text-align:left}
 #gkeys :is(input,button,a):focus-visible{outline:2px solid var(--sa);outline-offset:2px}
-#gkeys button{font:inherit;cursor:pointer;min-height:46px;padding:8px 18px;border-radius:10px;font-weight:700;border:1px solid var(--sa);background:var(--sa);color:#0d0f1f}
+#gkeys button{font:inherit;cursor:pointer;min-height:46px;padding:8px 18px;border-radius:10px;font-weight:700;border:1px solid var(--sa);background:var(--sa);color:#24080d}
 #gkeys .gk-acts{display:flex;flex-wrap:wrap;gap:10px}
-#gkeys button.gk-quiet{background:transparent;color:#f1eef8;border-color:#4a4866}
-#gkeys button.gk-x{position:absolute;top:10px;inset-inline-end:10px;min-height:0;width:44px;height:44px;padding:0;border-radius:50%;background:#1d1d2d;color:#f1eef8;border-color:#3d3b55;font-size:1.1rem;line-height:1}
-#gkeys .gk-sec{display:grid;gap:8px;padding:14px;border:1px solid #2c2b42;border-radius:12px;background:#171727}
+#gkeys button.gk-quiet{background:transparent;color:#f1eef8;border-color:#822c3a}
+#gkeys button.gk-x{position:absolute;top:10px;inset-inline-end:10px;min-height:0;width:44px;height:44px;padding:0;border-radius:50%;background:#3c0e16;color:#f1eef8;border-color:#6c2430;font-size:1.1rem;line-height:1}
+#gkeys .gk-sec{display:grid;gap:8px;padding:14px;border:1px solid #521b24;border-radius:12px;background:#320c12}
 #gkeys .gk-sec[data-need]{border-color:var(--sa)}
 #gkeys [hidden]{display:none}`;
 let dlg = null;

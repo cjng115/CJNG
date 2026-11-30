@@ -17,7 +17,7 @@ dialog.pz{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-heigh
 dialog.pz[open]{display:grid;place-items:center}
 dialog.pz::backdrop{background:none}
 .pz-scrim,.pz-amb{position:absolute;inset:0;pointer-events:none}
-.pz-scrim{background:radial-gradient(125% 90% at 50% 44%,rgba(10,10,14,.72),rgba(3,3,5,.95));-webkit-backdrop-filter:blur(10px) saturate(.85);backdrop-filter:blur(10px) saturate(.85)}
+.pz-scrim{background:radial-gradient(125% 90% at 50% 44%,rgba(19,5,7,.72),rgba(6,2,2,.95));-webkit-backdrop-filter:blur(10px) saturate(.85);backdrop-filter:blur(10px) saturate(.85)}
 /* الإضاءة المحيطة: نسخة صغيرة من البوستر بربع المقاس، مموّهة ثم مكبّرة أربع مرات لتغطي الشاشة (أخف من تمويه صورة كاملة).
    بلا mix-blend-mode: الدمج يعزل المكبَّر فيتوقف تمويه الصفحة خلفه (backdrop-filter)، وفوق ستار داكن الدمج العادي يعطي اللون نفسه */
 .pz-amb{overflow:hidden}
@@ -27,7 +27,7 @@ dialog.pz::backdrop{background:none}
 .pz-zoom{position:relative;perspective:1400px;transform-origin:50% 50%}
 .pz-zoom.pz-ease{transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 .pz-on .pz-zoom{will-change:transform}
-.pz-card{position:relative;overflow:hidden;background:#15151b;box-shadow:0 36px 80px -18px rgba(0,0,0,.85),0 10px 28px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
+.pz-card{position:relative;overflow:hidden;background:#27090e;box-shadow:0 36px 80px -18px rgba(0,0,0,.85),0 10px 28px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
 .pz-on .pz-card,.pz-gyro .pz-card{transition:none}
 .pz-on .pz-card{cursor:grabbing}
 .pz-zoomed .pz-card{cursor:move}
@@ -38,19 +38,19 @@ dialog.pz::backdrop{background:none}
 .pz-cap{max-width:min(88vw,560px);font-weight:600;font-size:clamp(.95rem,2.6vw,1.1rem);line-height:1.45;text-align:center;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.7);overflow-wrap:anywhere;transition:opacity .25s ease}
 .pz-cap[hidden]{display:none}
 .pz-zoomed .pz-cap{opacity:0}
-.pz-x{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));inset-inline-end:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,18,24,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer}
+.pz-x{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));inset-inline-end:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(34,8,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer}
 .pz-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .pz-x:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (hover:hover){.pz-x:hover{background:rgba(255,255,255,.16)}}
 /* مجموعة صور: الصورة المجاورة ورقة ثانية تدخل من جهتها مع السحب، وتحت العنوان زرّا التنقل وبينهما الموضع (الترتيب مكاني: الأيسر لما على اليسار) */
-.pz-side{position:absolute;z-index:1;margin:0;overflow:hidden;background:#15151b;box-shadow:0 36px 80px -18px rgba(0,0,0,.85),0 10px 28px rgba(0,0,0,.45);pointer-events:none;will-change:transform}
+.pz-side{position:absolute;z-index:1;margin:0;overflow:hidden;background:#27090e;box-shadow:0 36px 80px -18px rgba(0,0,0,.85),0 10px 28px rgba(0,0,0,.45);pointer-events:none;will-change:transform}
 .pz-side[hidden]{display:none}
 .pz-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-pager{display:none;align-items:center;gap:14px;direction:ltr;transition:opacity .25s ease}
 .pz-set .pz-pager{display:flex}
 .pz-zoomed .pz-pager{opacity:0;pointer-events:none}
 .pz-n{min-width:5.5em;text-align:center;font-weight:600;font-size:.92rem;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.pz-go{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,18,24,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;transition:opacity .2s ease}
+.pz-go{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(34,8,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;transition:opacity .2s ease}
 .pz-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pz-go:disabled{opacity:.28;cursor:default}
 .pz-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -58,7 +58,7 @@ dialog.pz::backdrop{background:none}
 [data-zoom],[data-zoom-pinch]{position:relative;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
 [data-zoom]{cursor:zoom-in}
 [data-zoom]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-[data-zoom]::after{content:"";position:absolute;z-index:3;inset-block-end:7px;inset-inline-start:7px;width:26px;height:26px;border-radius:50%;background:rgba(10,10,14,.6) url("${ICON}") center/13px no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.18);pointer-events:none;opacity:.9;transition:transform .2s ease,opacity .2s ease}
+[data-zoom]::after{content:"";position:absolute;z-index:3;inset-block-end:7px;inset-inline-start:7px;width:26px;height:26px;border-radius:50%;background:rgba(19,5,7,.6) url("${ICON}") center/13px no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.18);pointer-events:none;opacity:.9;transition:transform .2s ease,opacity .2s ease}
 @media (hover:hover){[data-zoom]:hover::after{transform:scale(1.12);opacity:1}}
 .pz-lifted{visibility:hidden}
 /* ميلان البوسترات مع الجوال (أو المؤشر على الكمبيوتر): الصورة تميل وتنزاح داخل إطارها كأن للبوستر عمقاً، وخيط ضوء ينزلق
@@ -66,7 +66,7 @@ dialog.pz::backdrop{background:none}
 .pz-t>img{transform:perspective(520px) translate(calc(var(--pz-x,0) * -3%),calc(var(--pz-y,0) * -3%)) rotateX(calc(var(--pz-y,0) * -9deg)) rotateY(calc(var(--pz-x,0) * 9deg)) scale(calc(1 + var(--pz-k,1) * .12 - var(--pz-p,0) * .07));transition:opacity .4s ease,filter .3s ease!important;will-change:transform}
 .pz-t::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:calc(var(--pz-m,0) * var(--pz-k,1) + var(--pz-p,0) * .3);background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.1) 42%,rgba(255,255,255,.42) 49%,rgba(255,255,255,.1) 56%,transparent 64%) calc(50% + var(--pz-x,0) * 70%) calc(50% + var(--pz-y,0) * 50%)/260% 260% no-repeat}
 /* القرص على بوستر صغير: نسخة منه تكبر بين الإصبعين فوق ستار يعتم */
-.pz-veil{position:fixed;inset:0;z-index:2147483646;background:rgba(5,5,8,.86);opacity:0;pointer-events:none}
+.pz-veil{position:fixed;inset:0;z-index:2147483646;background:rgba(11,2,4,.86);opacity:0;pointer-events:none}
 .pz-ghost{position:fixed;z-index:2147483647;margin:0;overflow:hidden;pointer-events:none;box-shadow:0 30px 70px -16px rgba(0,0,0,.8);will-change:transform}
 .pz-ghost img{width:100%;height:100%;object-fit:cover;display:block}`;
 
