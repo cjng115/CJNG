@@ -1,23 +1,33 @@
 // يسحب ما أضفته في MyAnimeList ولم يدخل قائمة الموقع بعد، فيكتبه في data/anime/list.json كما تكتبه «أضف أنمي» في الموقع
 // (بترتيب الأسماء، والنوع والحلقات و+18 من MyAnimeList)، ومعه at: وقت إضافته هناك تقريباً، لترتيب «آخر ما أضفته».
-// يقرأ قائمتك العامة بالواجهة الرسمية (MAL_CLIENT_ID)، ولا يحذف شيئاً: ما تحذفه من MyAnimeList يبقى في قائمة الموقع.
+// يقرأ قائمتك من خادم «حساباتي» (MAL_SERVER) برمز الدخول الذي حفظه الربط، فيصل إليها ولو كانت خاصة، ويعرّف نفسه له برمز OIDC من GitHub Actions
+// (بلا سرّ). وإن لم يتيسر فبالواجهة الرسمية العامة (MAL_CLIENT_ID، للقائمة العامة وحدها). ولا يحذف شيئاً: ما تحذفه من MyAnimeList يبقى في قائمة الموقع.
 // يكتب في GITHUB_OUTPUT: added (العدد) وmsg (عنوان الإيداع)
 import fs from 'node:fs';
-const ID = process.env.MAL_CLIENT_ID, USER = process.env.MAL_USER, OUT = process.env.GITHUB_OUTPUT;
-if (!ID || !/^[\w-]{2,30}$/.test(USER || '')) { console.log('MAL_CLIENT_ID أو MAL_USER غير موجود: لا سحب'); process.exit(0); }
+const ID = process.env.MAL_CLIENT_ID, USER = process.env.MAL_USER, SERVER = (process.env.MAL_SERVER || '').replace(/\/+$/, ''), OUT = process.env.GITHUB_OUTPUT;
 const FILE = new URL('../data/anime/list.json', import.meta.url);
 const list = JSON.parse(fs.readFileSync(FILE, 'utf8')), have = new Set(list.map(x => +x.mal));
 const MTYPE = { tv: 'TV', movie: 'Movie', ova: 'OVA', ona: 'ONA', special: 'Special', tv_special: 'TV Special', music: 'Music', pv: 'PV', cm: 'CM' };
 const clean = s => String(s).replace(/[\p{C}<>"`\\]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 160), up = s => String(s).toUpperCase();
-const got = []; let next = `https://api.myanimelist.net/v2/users/${USER}/animelist?fields=list_status,num_episodes,media_type,nsfw&limit=1000&nsfw=true`;
-for (let i = 0; next && i < 20; i++) { const r = await fetch(next, { headers: { 'X-MAL-CLIENT-ID': ID }, signal: AbortSignal.timeout(30000) });
-  if (!r.ok) { console.log(`MyAnimeList ردّ ${r.status}: لا سحب هذه المرة`); process.exit(0); }
-  const j = await r.json(); got.push(...(j.data || [])); next = j.paging?.next || null; }
+// كل عمل: { id, title, ty, n, ad, u }
+async function viaServer() { const U = process.env.ACTIONS_ID_TOKEN_REQUEST_URL, T = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN; if (!/^https:\/\//.test(SERVER) || !U || !T) return null;
+  const o = await fetch(`${U}&audience=cjng-mal-pull`, { headers: { authorization: `bearer ${T}` } }).catch(() => null); if (!o?.ok) { console.log(`رمز OIDC: ${o?.status || 'تعذّر'}`); return null; }
+  const { value } = await o.json(), r = await fetch(SERVER + '/api/mal', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + value }, body: JSON.stringify({ action: 'list' }), signal: AbortSignal.timeout(60000) }).catch(() => null);
+  if (!r?.ok) { console.log(`خادم «حساباتي» ردّ ${r?.status || 'بلا رد'}: ${r ? (await r.text()).slice(0, 200) : ''}`); return null; }
+  return ((await r.json()).items || []).map(x => ({ id: x.id, title: x.t, ty: x.ty, n: x.n, ad: x.ad, u: x.u })); }
+async function viaPublic() { if (!ID || !/^[\w-]{2,30}$/.test(USER || '')) return null; const out = [];
+  let next = `https://api.myanimelist.net/v2/users/${USER}/animelist?fields=list_status,num_episodes,media_type,nsfw&limit=1000&nsfw=true`;
+  for (let i = 0; next && i < 20; i++) { const r = await fetch(next, { headers: { 'X-MAL-CLIENT-ID': ID }, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    if (!r?.ok) { console.log(`الواجهة العامة ردّت ${r?.status || 'بلا رد'}${r?.status === 403 ? ' (قائمتك ليست عامة)' : ''}`); return null; }
+    const j = await r.json(); for (const { node: n, list_status: s } of j.data || []) out.push({ id: n?.id, title: n?.title, ty: n?.media_type, n: n?.num_episodes, ad: n?.nsfw === 'black' ? 1 : 0, u: s?.updated_at }); next = j.paging?.next || null; }
+  return out; }
+const got = (await viaServer()) || (await viaPublic());
+if (!got) { console.log('تعذّر الوصول إلى قائمتك في MyAnimeList هذه المرة: لا شيء'); process.exit(0); }
 if (!got.length) { console.log('قائمتك في MyAnimeList رجعت فارغة: لا شيء'); process.exit(0); }
 const added = [];
-for (const { node: n, list_status: s } of got) { if (!Number.isInteger(n?.id) || n.id <= 0 || have.has(n.id)) continue; have.add(n.id);
-  const t = Date.parse(s?.updated_at || ''), e = { mal: n.id, title: clean(n.title || n.id), type: MTYPE[n.media_type] || 'TV', eps: Number.isInteger(n.num_episodes) ? n.num_episodes : 0,
-    ...(n.nsfw === 'black' ? { ad: 1 } : {}), ...(t ? { at: Math.floor(t / 1000) } : {}) };
+for (const x of got) { if (!Number.isInteger(x.id) || x.id <= 0 || have.has(x.id)) continue; have.add(x.id);
+  const t = Date.parse(x.u || ''), e = { mal: x.id, title: clean(x.title || x.id), type: MTYPE[x.ty] || 'TV', eps: Number.isInteger(x.n) ? x.n : 0,
+    ...(x.ad ? { ad: 1 } : {}), ...(t ? { at: Math.floor(t / 1000) } : {}) };
   const i = list.findIndex(x => up(x.title) > up(e.title)); list.splice(i < 0 ? list.length : i, 0, e); added.push(e); }
 if (!added.length) { console.log(`لا جديد (${got.length} في MyAnimeList)`); process.exit(0); }
 fs.writeFileSync(FILE, '[\n' + list.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
