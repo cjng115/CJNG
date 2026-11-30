@@ -122,6 +122,27 @@
   ]
  },
  {
+  "id": 3247,
+  "t": "Love Hina Final Selection",
+  "en": null,
+  "type": "OVA",
+  "eps": 1,
+  "from": "2001-09-05",
+  "to": "2001-09-05",
+  "was": null,
+  "cands": [
+   {
+    "k": "movie",
+    "id": 166639,
+    "name": "Love Hina FINAL SELECTION: Anime Digest & LOVE LIVE HINA in Tokyo BAY N.K. -",
+    "orig": "ラブひなFINAL SELECTION～アニメ総集編&LOVE HINA LIVE in 東京BAY N.K.～",
+    "date": "2001-05-08",
+    "min": 101,
+    "genres": "Animation/Romance/Comedy"
+   }
+  ]
+ },
+ {
   "id": 6443,
   "t": "AIKa Zero",
   "en": null,
