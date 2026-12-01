@@ -772,6 +772,27 @@
   ]
  },
  {
+  "id": 59217,
+  "t": "Grotesqqque",
+  "en": null,
+  "type": "Movie",
+  "eps": 3,
+  "from": "2026-11-06",
+  "to": "2026-11-06",
+  "was": null,
+  "cands": [
+   {
+    "k": "movie",
+    "id": 1313587,
+    "name": "GROTESQQQUE",
+    "orig": "GROTESQQQUE -グロテスク-",
+    "date": "2026-11-06",
+    "min": 104,
+    "genres": "Animation/Science Fiction/Action/Drama/Music"
+   }
+  ]
+ },
+ {
   "id": 60568,
   "t": "Jiyi Guanli Ju (2026)",
   "en": "False Memory (2026)",
