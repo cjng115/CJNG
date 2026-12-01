@@ -576,3 +576,11 @@ body[data-empty] :is(.bar,#gchips,#count){display:none}
 .cal-none{margin:0;color:var(--mute)}
 @media (max-width:700px){.cal-m{grid-template-columns:repeat(3,minmax(0,1fr))}.cal-d{gap:4px;max-width:none}.cal-d>button span{font-size:.62rem}.dayh{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.addcal button{transition:none}}
+
+/* ---------- خلفية الموقع: سيراس فيكتوريا (هيلسنغ 2001) على تدرّج من الأحمر تحت إلى الأسود فوق، ثابتة خلف الصفحة كلها.
+   على الشاشات العريضة الصورة الكاملة وهي على اليسار مع تعتيم تحت النص، وعلى الطولية قصّة طولية خاصة بها */
+html{background:#0d0306}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(13,3,6,.35),rgba(13,3,6,.62) 60%,rgba(13,3,6,.86)),url(art/bg-seras.webp) 68% center/cover no-repeat}
+@media (max-aspect-ratio:1/1){body::before{background:linear-gradient(180deg,rgba(13,3,6,.25),rgba(13,3,6,.7) 45%,rgba(13,3,6,.9)),url(art/bg-seras-m.webp) center top/cover no-repeat}}
+.sky-art,.sky-line{display:none}

@@ -225,3 +225,10 @@ a.door:focus-visible{outline:3px solid var(--c1);outline-offset:4px}
 
 /* التوقيع */
 .sig{margin:14px 0 0;font-size:.78rem;letter-spacing:.02em;opacity:.62;text-align:center}.sig q{quotes:"\201C" "\201D";font-weight:600}
+
+/* ---------- خلفية الموقع: سيراس فيكتوريا (هيلسنغ 2001) على تدرّج من الأحمر تحت إلى الأسود فوق، ثابتة خلف الصفحة كلها.
+   على الشاشات العريضة الصورة الكاملة وهي على اليسار مع تعتيم تحت النص، وعلى الطولية قصّة طولية خاصة بها */
+html{background:#0d0306}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(13,3,6,.3),rgba(13,3,6,.45) 60%,rgba(13,3,6,.8)),url(art/bg-seras.webp) 68% center/cover no-repeat}
+@media (max-aspect-ratio:1/1){body::before{background:linear-gradient(180deg,rgba(13,3,6,.35),rgba(13,3,6,.55) 55%,rgba(13,3,6,.85)),url(art/bg-seras-m.webp) center top/cover no-repeat}}
