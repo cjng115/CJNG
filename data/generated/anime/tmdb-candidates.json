@@ -103,21 +103,21 @@
    },
    {
     "k": "movie",
-    "id": 23154,
-    "name": "The Garden of Sinners: The Hollow Shrine",
-    "orig": "劇場版「空の境界」第四章 伽藍の洞",
-    "date": "2008-05-24",
-    "min": 45,
-    "genres": "Animation/Fantasy/Action/Mystery"
-   },
-   {
-    "k": "movie",
     "id": 23153,
     "name": "The Garden of Sinners: Remaining Sense of Pain",
     "orig": "劇場版「空の境界」第三章 痛覚残留",
     "date": "2008-02-09",
     "min": 58,
     "genres": "Crime/Animation/Action/Fantasy/Mystery/Drama"
+   },
+   {
+    "k": "movie",
+    "id": 23166,
+    "name": "The Garden of Sinners: Oblivion Recording",
+    "orig": "劇場版「空の境界」第六章 忘却録音",
+    "date": "2008-12-20",
+    "min": 59,
+    "genres": "Animation/Fantasy/Mystery/Romance"
    }
   ]
  },
@@ -237,20 +237,20 @@
    },
    {
     "k": "movie",
-    "id": 152044,
-    "name": "Puella Magi Madoka Magica the Movie Part II: Eternal",
-    "orig": "劇場版 魔法少女まどか☆マギカ[後編] 永遠の物語",
-    "date": "2012-10-13",
-    "min": 109,
-    "genres": "Thriller/Animation/Fantasy"
-   },
-   {
-    "k": "movie",
     "id": 152042,
     "name": "Puella Magi Madoka Magica the Movie Part I: Beginnings",
     "orig": "劇場版 魔法少女まどか☆マギカ [前編] 始まりの物語",
     "date": "2012-10-05",
     "min": 131,
+    "genres": "Thriller/Animation/Fantasy"
+   },
+   {
+    "k": "movie",
+    "id": 152044,
+    "name": "Puella Magi Madoka Magica the Movie Part II: Eternal",
+    "orig": "劇場版 魔法少女まどか☆マギカ[後編] 永遠の物語",
+    "date": "2012-10-13",
+    "min": 109,
     "genres": "Thriller/Animation/Fantasy"
    },
    {
@@ -460,16 +460,6 @@
     "eps": 12,
     "genres": "Action & Adventure/Animation",
     "seasons": "0:3(2017-01-25) 1:12(2016-10-02)"
-   },
-   {
-    "k": "tv",
-    "id": 19836,
-    "name": "Magical Girl Lyrical Nanoha",
-    "orig": "魔法少女リリカルなのは",
-    "date": "2004-10-02",
-    "eps": 64,
-    "genres": "Animation/Action & Adventure/Drama/Sci-Fi & Fantasy",
-    "seasons": "0:24(?) 1:13(2004-10-02) 2:13(2005-10-02) 3:26(2007-04-02) 4:12(2015-04-03)"
    }
   ]
  },
