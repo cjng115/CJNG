@@ -237,20 +237,20 @@
    },
    {
     "k": "movie",
-    "id": 152042,
-    "name": "Puella Magi Madoka Magica the Movie Part I: Beginnings",
-    "orig": "劇場版 魔法少女まどか☆マギカ [前編] 始まりの物語",
-    "date": "2012-10-05",
-    "min": 131,
-    "genres": "Thriller/Animation/Fantasy"
-   },
-   {
-    "k": "movie",
     "id": 152044,
     "name": "Puella Magi Madoka Magica the Movie Part II: Eternal",
     "orig": "劇場版 魔法少女まどか☆マギカ[後編] 永遠の物語",
     "date": "2012-10-13",
     "min": 109,
+    "genres": "Thriller/Animation/Fantasy"
+   },
+   {
+    "k": "movie",
+    "id": 152042,
+    "name": "Puella Magi Madoka Magica the Movie Part I: Beginnings",
+    "orig": "劇場版 魔法少女まどか☆マギカ [前編] 始まりの物語",
+    "date": "2012-10-05",
+    "min": 131,
     "genres": "Thriller/Animation/Fantasy"
    },
    {
