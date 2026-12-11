@@ -584,3 +584,13 @@ body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(13,3,6,.35),rgba(13,3,6,.62) 60%,rgba(13,3,6,.86)),url(art/bg-seras.webp) 68% center/cover no-repeat}
 @media (max-aspect-ratio:1/1){body::before{background:linear-gradient(180deg,rgba(13,3,6,.25),rgba(13,3,6,.7) 45%,rgba(13,3,6,.9)),url(art/bg-seras-m.webp) center top/cover no-repeat}}
 .sky-art,.sky-line{display:none}
+
+/* ---------- نسخ اسم العمل: زر بجانب الاسم في البطاقة ينسخه كاملاً. وعلى الجوال الضغط المطوّل على الاسم يحدده كله وحده،
+   فلا يمتد التحديد إلى الكلام حوله (المعلومات، الحلقات، الأسماء الأخرى) */
+.head .nm{display:flex;align-items:flex-start;gap:8px}
+.head .nm h2{min-width:0;flex:0 1 auto}
+.head .cp{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-top:2px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--dim);cursor:pointer}
+.head .cp .ic{width:17px;height:17px}
+@media (hover:hover){.head .cp:hover{color:var(--ink);border-color:var(--cel)}}
+.facts,.cel .meta,.prog,.cel-art,.head .cp{-webkit-user-select:none;user-select:none}
+@media (hover:none) and (pointer:coarse){.head h2,.head .alt,.cel h3{-webkit-user-select:all;user-select:all}}
