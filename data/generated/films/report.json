@@ -7,13 +7,13 @@
  "counts": {
   "lines": 0,
   "films": 0,
-  "tv": 0,
-  "added": 0,
+  "tv": 1,
+  "added": 1,
   "collections": 0,
   "franchises": 0,
-  "withProviders": 0,
+  "withProviders": 1,
   "adult": 0,
-  "arabicOverviews": 0,
+  "arabicOverviews": 1,
   "ourArabic": 0,
   "noPoster": 0
  }

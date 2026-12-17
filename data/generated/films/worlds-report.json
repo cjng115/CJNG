@@ -1,0 +1,47 @@
+{
+ "generatedAt": "2026-12-17T11:27:32.400Z",
+ "counts": {
+  "works": 1,
+  "withEntry": 1,
+  "inWorld": 0,
+  "worlds": 0,
+  "chains": 0,
+  "withRelated": 1,
+  "missing": 0,
+  "uncurated": 0,
+  "curatedGaps": 0,
+  "collectionGaps": 0,
+  "chronoAgree": 0,
+  "chronoConflict": 0,
+  "chronoReviewed": 0,
+  "chronoMissed": 0,
+  "chronoAuto": 0,
+  "infoEntries": 0,
+  "bytes": 189,
+  "seconds": 0
+ },
+ "missing": [],
+ "uncurated": [],
+ "chronoAudit": {
+  "agree": [],
+  "conflict": [],
+  "reviewed": [],
+  "missed": [],
+  "auto": []
+ },
+ "curatedGaps": [],
+ "collectionGaps": [],
+ "related": [
+  {
+   "k": "t127529",
+   "t": "Bloodhounds",
+   "rel": [],
+   "src": [
+    "manga:Bloodhounds"
+   ]
+  }
+ ],
+ "noItem": [],
+ "excludedGroups": [],
+ "rejectedFollows": []
+}
