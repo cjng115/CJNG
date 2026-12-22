@@ -838,6 +838,15 @@ const malMeta = () => { try { const m = JSON.parse(store.get(MALK)); return m &&
 const malKeep = m => store.set(MALK, JSON.stringify(m));
 // «آخر ما أضفته»: at يكتبه البناء (متى دخل العمل قائمتك)، وما أضفته للتو ولم يُبنَ بعد يُعدّ الأحدث
 const whenAdded = a => a.at || (a.pending ? 4e9 : 0);
+// جهاز لا يزامن MyAnimeList بنفسه (بلا رمز GitHub، كالجوال): ما يدخل القائمة من MyAnimeList (a.my: حالتك هناك ساعة دخوله) يدخل سجلّه
+// بحالته وحلقاته وتقييمه كما هي هناك، فيظهر في «أنمياتي» كما في الجهاز المربوط. مرة لكل عمل: ما بعد آخر ما رآه هذا الجهاز (FRESHK)،
+// فما حذفته هنا لا يرجع. والمطابق تماماً لـMyAnimeList لا يغيّر فيه شيئاً حين يصل بالمزامنة إلى جهاز مربوط
+const FRESHK = 'animeg.fresh';
+function adoptFresh() { if (malMeta().on) return 0; const now = Math.floor(Date.now() / 1000); let since = +store.get(FRESHK) || 0, top = since || now - 14 * 86400, n = 0; if (!since) since = top;
+  for (const a of D.all) { if (a.ord == null || !a.at) continue; if (a.at > top) top = a.at;
+    if (a.at <= since || P.a[a.id] || !hasLog()) continue; const s = M2S[a.my?.s]; if (!s) continue;
+    P.a[a.id] = { s, ...(a.my.p && s !== 'completed' ? { p: a.my.p } : {}), ...(a.my.r ? { r: a.my.r } : {}) }; n++; }
+  store.set(FRESHK, String(top)); if (n) { store.set(KEY, JSON.stringify(P)); syncTouch('anime'); } return n; }
 const mkey = x => x ? `${x.s}|${x.s === 'completed' ? 'c' : x.p || 0}|${x.r || 0}` : '';
 async function malApi(body) { const base = await accountsServer(); if (!base) throw Object.assign(new Error('خادم «حساباتي» لم يُجهَّز بعد (accounts في data/site.json).'), { setup: true });
   if (!ghToken()) throw Object.assign(new Error('ربط MyAnimeList يحتاج رمز GitHub على هذا الجهاز: به يعرفك الخادم صاحباً للموقع.'), { need: 'gh' });
@@ -1052,8 +1061,8 @@ try {
   D.cw = cat.worlds || []; worldsSync();
   fillTypes();
   $('#sort').value = ui.sort; $('#names').value = ui.names; if (!LNAME[ui.list] && ui.list !== 'all') ui.list = 'watching'; if (hasLog() && ui.list !== 'all' && !inList(ui.list).length) ui.list = inList('watching').length ? 'watching' : 'all';
-  placeChips(); renderAll(); liftVeil();
+  adoptFresh(); placeChips(); renderAll(); liftVeil();
   { const bar = $('.bar'), g = bar.querySelector('.gate'); new IntersectionObserver(([e]) => { const on = !e.isIntersecting; bar.classList.toggle('docked', on); g.tabIndex = on ? 0 : -1; g.setAttribute('aria-hidden', String(!on)); dockEye(on); }).observe($('.top')); }
-  initSync(id => { if (id !== 'anime') return; load(); renderAll(true); if (open) { const box = $('#sheet-body .mine'); if (box) box.outerHTML = mineHTML(D.by.get(open)); drawXs(D.by.get(open)); } });
+  initSync(id => { if (id !== 'anime') return; load(); adoptFresh(); renderAll(true); if (open) { const box = $('#sheet-body .mine'); if (box) box.outerHTML = mineHTML(D.by.get(open)); drawXs(D.by.get(open)); } });
   route(); malStart();
 } catch (err) { $('#grid').innerHTML = '<p class="load">تعذّر تحميل القائمة. حدّث الصفحة.</p>'; liftVeil(); console.error(err); }
