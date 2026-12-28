@@ -357,6 +357,54 @@
   ]
  },
  {
+  "id": 30346,
+  "t": "Doukyuusei",
+  "en": "Doukyusei: Classmates",
+  "type": "Movie",
+  "eps": 1,
+  "from": "2016-02-20",
+  "to": "2016-02-20",
+  "was": null,
+  "cands": [
+   {
+    "k": "movie",
+    "id": 372754,
+    "name": "Dou kyu sei – Classmates",
+    "orig": "同級生",
+    "date": "2016-02-20",
+    "min": 61,
+    "genres": "Romance/Animation"
+   },
+   {
+    "k": "movie",
+    "id": 322039,
+    "name": "Classmates",
+    "orig": "Classmates",
+    "date": "2015-01-16",
+    "min": 95,
+    "genres": ""
+   },
+   {
+    "k": "movie",
+    "id": 1126295,
+    "name": "Classmates",
+    "orig": "Classmates",
+    "date": "2023-05-12",
+    "min": 19,
+    "genres": "Drama"
+   },
+   {
+    "k": "movie",
+    "id": 976707,
+    "name": "Classmates",
+    "orig": "Classmates",
+    "date": "2023-04-28",
+    "min": 86,
+    "genres": "Comedy/Thriller/TV Movie"
+   }
+  ]
+ },
+ {
   "id": 32930,
   "t": "Fairy Tail OVA (2016)",
   "en": "Fairy Tail Series 2 OVA",
