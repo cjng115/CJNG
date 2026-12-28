@@ -94,6 +94,15 @@
    },
    {
     "k": "movie",
+    "id": 23155,
+    "name": "The Garden of Sinners: Paradox Spiral",
+    "orig": "劇場版「空の境界」第五章 矛盾螺旋",
+    "date": "2008-08-16",
+    "min": 114,
+    "genres": "Action/Animation/Drama/Mystery/Thriller/Fantasy"
+   },
+   {
+    "k": "movie",
     "id": 23153,
     "name": "The Garden of Sinners: Remaining Sense of Pain",
     "orig": "劇場版「空の境界」第三章 痛覚残留",
@@ -109,15 +118,6 @@
     "date": "2008-05-24",
     "min": 45,
     "genres": "Animation/Fantasy/Action/Mystery"
-   },
-   {
-    "k": "movie",
-    "id": 23155,
-    "name": "The Garden of Sinners: Paradox Spiral",
-    "orig": "劇場版「空の境界」第五章 矛盾螺旋",
-    "date": "2008-08-16",
-    "min": 114,
-    "genres": "Action/Animation/Drama/Mystery/Thriller/Fantasy"
    }
   ]
  },
