@@ -1031,5 +1031,27 @@
     "seasons": "0:6(2021-10-06) 1:14(2018-04-24)"
    }
   ]
+ },
+ {
+  "id": 65323,
+  "t": "Spirit Circle",
+  "en": null,
+  "type": "TV",
+  "eps": 18,
+  "from": "2026-12-27",
+  "to": null,
+  "was": null,
+  "cands": [
+   {
+    "k": "tv",
+    "id": 341099,
+    "name": "Spirit Circle",
+    "orig": "スピリットサークル",
+    "date": "2026-12-27",
+    "eps": 8,
+    "genres": "Animation/Drama/Comedy/Sci-Fi & Fantasy",
+    "seasons": "1:8(2026-12-27)"
+   }
+  ]
  }
 ]
